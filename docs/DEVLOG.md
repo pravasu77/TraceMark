@@ -21,3 +21,18 @@
 - Verification (commands, environment, observed result):
 - Unresolved issue or limitation:
 - Next action:
+
+## 2026-12-30 — Native capture source prototype
+
+- Confirmed the target Mac already has Command Line Tools, Swift 6.4.4 and macOS 27.3 SDK (arm64). Full Xcode is not required for the proposed build.
+- Added a native AppKit menu-bar process (no continuous monitor), a Carbon hotkey, ScreenCaptureKit single-window capture, JPEG compression and per-capture JSON metadata.
+- Source app and window selection are explicit; no fallback to capturing the entire display if no appropriate window exists.
+- Used private local capture folders and staged writes; no external requests and no audio capture. SQLite and the visual library will replace/expand the prototype persistence later.
+- Added the command-line build script, bundle manifest and intentional local ad-hoc signing.
+- Verification still pending: compile and sign on the target Mac, grant permissions, verify real captures in Safari and Edge, and measure memory. Do not label this release as validated until these checks pass.
+
+### v0.1 Mac validation
+- Native build and menu-bar launch confirmed on M2.
+- Finder window screenshot and JSON metadata verified.
+- Capture dimensions: 1800 × 907.
+- Safari/Edge capture and idle RAM measurements pending.

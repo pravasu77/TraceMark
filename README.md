@@ -42,7 +42,22 @@ Traditional bookmarks save URLs, not the context in which something caught your 
 
 ## Development status
 
-**Planning phase (v0.0).** No application build, release, benchmark, or feature is represented as complete yet. This repository starter documents the agreed direction. Installation instructions will be added after a tested macOS build is available.
+**v0.1 source prototype (Mac validation pending).** The initial menu-bar capture implementation and command-line build script are included. Native compilation, capture verification and performance measurements must be completed on a Mac before claiming v0.1 works.
+
+## Build the first prototype
+
+Requires macOS 14 or newer and compatible Swift Command Line Tools (or Xcode). No third-party dependency manager or paid developer membership is needed for a personal local build.
+
+From the repository root:
+
+```bash
+bash scripts/build.sh
+open build/TraceMark.app
+```
+
+Look for the bookmark icon in the menu bar. Choose **Capture Active Window**, or press **Option + Shift + M** while viewing another app. Grant Screen Recording permission if requested; quit and reopen TraceMark if necessary. The prototype saves JPEG screenshots and JSON metadata in `~/Library/Application Support/TraceMark/Captures`. Use **Open Captures Folder** in the menu.
+
+See the [v0.1 validation guide](docs/V0.1_TEST_GUIDE.md). Browser URLs, visual library, voice input and OCR are planned next, not part of this prototype.
 
 ## Documentation
 
