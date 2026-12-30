@@ -147,6 +147,7 @@ private final class TraceMarkDelegate: NSObject, NSApplicationDelegate {
     private var infoItem: NSMenuItem?
     private var lastExternalApp: NSRunningApplication?
     private var lastCapture: URL?
+    private var gallery: GalleryWindowController?
     private var isCapturing = false
     private var hotKey: EventHotKeyRef?
     private var handler: EventHandlerRef?
@@ -183,7 +184,7 @@ private final class TraceMarkDelegate: NSObject, NSApplicationDelegate {
         item.button?.toolTip = "TraceMark"
         let menu = NSMenu()
         menu.autoenablesItems = false
-        let heading = NSMenuItem(title: "TraceMark v0.1", action: nil, keyEquivalent: "")
+        let heading = NSMenuItem(title: "TraceMark v0.2", action: nil, keyEquivalent: "")
         heading.isEnabled = false
         menu.addItem(heading)
         let capture = NSMenuItem(title: "Capture Active Window", action: #selector(captureAction), keyEquivalent: "")
@@ -193,6 +194,9 @@ private final class TraceMarkDelegate: NSObject, NSApplicationDelegate {
         infoItem?.isEnabled = false
         if let infoItem { menu.addItem(infoItem) }
         menu.addItem(.separator())
+        let openGallery = NSMenuItem(title: "Open Library", action: #selector(openGalleryAction), keyEquivalent: "g")
+        openGallery.target = self
+        menu.addItem(openGallery)
         let openLast = NSMenuItem(title: "Open Last Capture", action: #selector(openLastCapture), keyEquivalent: "")
         openLast.target = self
         menu.addItem(openLast)
@@ -265,6 +269,7 @@ private final class TraceMarkDelegate: NSObject, NSApplicationDelegate {
                 let (image, title) = try await WindowCapture.capture(target: target)
                 let path = try CaptureStore.save(image: image, target: target, title: title)
                 self.lastCapture = path
+                self.gallery?.refresh()
                 self.status?.button?.toolTip = "Saved capture from \(target.appName)"
                 self.setIcon("checkmark.circle", fallback: "✓")
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
@@ -285,6 +290,15 @@ private final class TraceMarkDelegate: NSObject, NSApplicationDelegate {
         alert.informativeText = error.localizedDescription
         alert.addButton(withTitle: "OK")
         alert.runModal()
+    }
+
+    @objc private func openGalleryAction() {
+        if gallery == nil {
+            let controller = GalleryWindowController()
+            controller.onClose = { [weak self] in self?.gallery = nil }
+            gallery = controller
+        }
+        gallery?.show()
     }
 
     @objc private func openLastCapture() {

@@ -19,7 +19,7 @@ Traditional bookmarks save URLs, not the context in which something caught your 
 ## Target features
 
 - [ ] Lightweight native menu-bar app and global capture shortcut
-- [ ] Window screenshot with application name, window title, capture date and time
+- [x] Window screenshot, app name, Finder window title, capture date and time (verified on target Mac)
 - [ ] Safari and Microsoft Edge URL capture and reopening
 - [ ] Notes, collections, tags, favourites and search
 - [ ] Local on-device OCR for searching screenshot text
@@ -42,22 +42,25 @@ Traditional bookmarks save URLs, not the context in which something caught your 
 
 ## Development status
 
-**v0.1 source prototype (Mac validation pending).** The initial menu-bar capture implementation and command-line build script are included. Native compilation, capture verification and performance measurements must be completed on a Mac before claiming v0.1 works.
+**v0.2 source prototype (Mac validation pending).** The v0.1 app was built, launched and verified with a real Finder capture on the target M2 Mac. This update adds a native visual library, search, collections, notes, tags, favourites, archive and source-app reopening. The gallery must be compiled and tested on the target Mac. Browser-specific URLs, OCR, dedicated voice input, SQLite migration and performance measurements remain planned.
 
-## Build the first prototype
+## Build and run
 
 Requires macOS 14 or newer and compatible Swift Command Line Tools (or Xcode). No third-party dependency manager or paid developer membership is needed for a personal local build.
 
 From the repository root:
 
 ```bash
-bash scripts/build.sh
-open build/TraceMark.app
+bash scripts/build.sh --run
 ```
 
-Look for the bookmark icon in the menu bar. Choose **Capture Active Window**, or press **Option + Shift + M** while viewing another app. Grant Screen Recording permission if requested; quit and reopen TraceMark if necessary. The prototype saves JPEG screenshots and JSON metadata in `~/Library/Application Support/TraceMark/Captures`. Use **Open Captures Folder** in the menu.
+Quit any existing TraceMark instance before rebuilding. The script creates a fresh, locally signed app bundle under `build/` and launches it when given `--run`, preventing updates from overwriting a protected previous bundle.
 
-See the [v0.1 validation guide](docs/V0.1_TEST_GUIDE.md). Browser URLs, visual library, voice input and OCR are planned next, not part of this prototype.
+Look for the bookmark icon in the menu bar. Choose **Capture Active Window**, or press **Option + Shift + M** while viewing another app. Grant Screen Recording permission if requested; quit and reopen the newly built copy if necessary. Captures remain in `~/Library/Application Support/TraceMark/Captures` between builds.
+
+Choose **Open Library** to browse saved screenshots. Click a card to edit its title, note, tags and collection, favourite or archive it, or open the source app. macOS Dictation can be used in the note field. The gallery uses on-demand downsampled thumbnails and releases its window content when closed.
+
+See the [v0.1 validation guide](docs/V0.1_TEST_GUIDE.md) and [v0.2 validation guide](docs/V0.2_TEST_GUIDE.md). Exact source links, OCR and dedicated voice capture are not implemented yet.
 
 ## Documentation
 
@@ -65,6 +68,7 @@ See the [v0.1 validation guide](docs/V0.1_TEST_GUIDE.md). Browser URLs, visual l
 - [Technical architecture](docs/ARCHITECTURE.md)
 - [Roadmap and test plan](docs/ROADMAP_AND_TESTS.md)
 - [Development journal](docs/DEVLOG.md)
+- [v0.2 development journal](docs/V0.2_DEVLOG.md)
 - [Portfolio case-study outline](docs/PORTFOLIO.md)
 
 ## Privacy and storage

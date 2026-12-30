@@ -36,3 +36,7 @@
 - Finder window screenshot and JSON metadata verified.
 - Capture dimensions: 1800 × 907.
 - Safari/Edge capture and idle RAM measurements pending.
+
+### v0.2 Mac validation
+- Native app built and launched after the CLT compatibility fix.
+- Gallery interactions and memory benchmarking remain to be fully verified.
